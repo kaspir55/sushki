@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+	<meta name="description" content="Новогодний учебный лендинг доставки суши и роллов с меню и корзиной.">
+	<title>Рис и море — новогодняя доставка суши</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<header class="header">
+		<div class="wrap nav">
+			<a class="brand" href="#top" aria-label="Рис и море — на главную"><span class="mark" aria-hidden="true">≈</span> рис и море</a>
+			<nav class="links" aria-label="Основное меню">
+				<a href="#menu">Меню</a>
+				<a href="#delivery">Как заказать</a>
+			</nav>
+			<button id="openCart" class="btn cartbtn" type="button">Корзина <span id="cartCount" class="count" aria-live="polite">0</span></button>
+		</div>
+	</header>
+
+	<main id="top" class="wrap">
+		<div class="garland" aria-hidden="true">
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+			<span></span>
+		</div>
+
+		<section class="hero" aria-labelledby="mainTitle">
+			<div class="hero-grid">
+				<div class="hero-copy">
+					<div class="season-label"><span aria-hidden="true">✦</span> Новогоднее меню</div>
+					<h1 id="mainTitle">Новый год<br>со вкусом <em>моря.</em></h1>
+					<p>Собери праздничный стол без суеты. Любимые роллы, горячие закуски и большие наборы для всей компании.</p>
+					<div class="hero-actions">
+						<a class="btn festive-cta" href="#menu">Выбрать роллы <span aria-hidden="true">→</span></a>
+						<a href="#holiday" class="holiday-link">Праздничный набор</a>
+					</div>
+				</div>
+				<div class="hero-photo">
+					<img id="heroImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Большой набор суши и роллов" width="1202" height="902">
+					<small>64 ролла на праздничный стол</small>
+					<span class="photo-star" aria-hidden="true">✦</span>
+				</div>
+			</div>
+		</section>
+
+		<div class="benefits" aria-label="Преимущества">
+			<div class="benefit">
+				<i aria-hidden="true">✦</i>
+				<div>
+					<strong>Разные вкусы</strong>
+					<span>Классика, темпура и наборы</span>
+				</div>
+			</div>
+			<div class="benefit">
+				<i aria-hidden="true">✓</i>
+				<div>
+					<strong>Понятное меню</strong>
+					<span>Вес, количество и цена</span>
+				</div>
+			</div>
+			<div class="benefit">
+				<i aria-hidden="true">+</i>
+				<div>
+					<strong>Удобный заказ</strong>
+					<span>Меню и корзина на одной странице</span>
+				</div>
+			</div>
+		</div>
+
+		<section id="holiday" class="holiday-offer" aria-labelledby="holidayTitle">
+			<div class="gift-icon" aria-hidden="true">
+				<div class="gift-bow"></div>
+				<div class="gift-box"></div>
+			</div>
+			<div class="holiday-text">
+				<p class="eyebrow">На большую компанию</p>
+				<h2 id="holidayTitle">Праздничный набор «Пушка-двушка»</h2>
+				<p>64 штуки, 2 110 г — удобно разделить за новогодним столом.</p>
+			</div>
+			<div class="holiday-buy">
+				<strong>1 699 ₽</strong>
+				<button class="btn" id="holidayAdd" type="button">Добавить набор</button>
+			</div>
+		</section>
+
+		<section id="menu" aria-labelledby="menuTitle">
+			<div class="section-title">
+				<div>
+					<h2 id="menuTitle">Выбираем к празднику</h2>
+					<p>Роллы для уютного вечера, горячие и наборы для гостей.</p>
+				</div>
+				<input id="search" class="search" type="search" placeholder="Найти блюдо" aria-label="Поиск блюд" autocomplete="off">
+			</div>
+			<div class="filters" aria-label="Категории меню">
+				<button class="filter" type="button" data-category="all" aria-pressed="true">Все блюда</button>
+				<button class="filter" type="button" data-category="roll" aria-pressed="false">Роллы</button>
+				<button class="filter" type="button" data-category="hot" aria-pressed="false">Горячие</button>
+				<button class="filter" type="button" data-category="set" aria-pressed="false">Наборы</button>
+			</div>
+			<div id="products" class="products" aria-live="polite"></div>
+		</section>
+
+		<section class="delivery" id="delivery">
+			<div>
+				<p class="eyebrow">От меню до праздника</p>
+				<h2>Заказ в три шага</h2>
+				<p>Учебная демонстрация: заказ не передаётся в ресторан, оплата и доставка не выполняются.</p>
+			</div>
+			<div class="steps">
+				<div class="step"><b>1</b> Выбери блюда</div>
+				<div class="step"><b>2</b> Проверь корзину</div>
+				<div class="step"><b>3</b> Заполни форму заказа</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap foot">
+			<span>Рис и море — новогодний учебный проект, ПМ 05, вариант 10</span>
+			<span>Ассортимент и фото: <a href="https://yapdomik.ru/" target="_blank" rel="noopener noreferrer">Японский домик</a>. Цены демонстрационные.</span>
+		</div>
+	</footer>
+
+	<div class="notice" id="notice" role="status"></div>
+
+	<dialog id="cartDialog" aria-labelledby="dialogTitle">
+		<div class="dialog-inner">
+			<div class="dialog-head">
+				<h2 id="dialogTitle">Твоя корзина</h2>
+				<button class="close" id="closeCart" aria-label="Закрыть корзину" type="button">×</button>
+			</div>
+
+			<div id="cartView">
+				<div id="cartItems"></div>
+				<div class="summary">
+					<span>Итого</span>
+					<span id="cartTotal">0 ₽</span>
+				</div>
+				<button id="checkout" class="btn full" type="button">Оформить заказ</button>
+			</div>
+
+			<form id="checkoutForm" hidden novalidate>
+				<p class="form-note">Введи вымышленные данные. Они не отправляются и не сохраняются после закрытия страницы.</p>
+				<div class="fields">
+					<label>
+						Имя <span aria-hidden="true">*</span>
+						<input id="name" name="name" required minlength="2" maxlength="60" placeholder="Например, Анна" autocomplete="off">
+					</label>
+					<label>
+						Телефон <span aria-hidden="true">*</span>
+						<input id="phone" name="phone" type="tel" required maxlength="20" placeholder="+7 999 123-45-67" autocomplete="off">
+					</label>
+					<label>
+						Адрес доставки <span aria-hidden="true">*</span>
+						<input id="address" name="address" required minlength="5" maxlength="160" placeholder="Улица, дом, квартира" autocomplete="off">
+					</label>
+					<label>
+						Комментарий
+						<textarea id="comment" name="comment" rows="2" maxlength="200" placeholder="Необязательно"></textarea>
+					</label>
+				</div>
+				<p class="error" id="formError" role="alert"></p>
+				<div class="summary">
+					<span>К оплате</span>
+					<span id="orderTotal"></span>
+				</div>
+				<button class="btn full" type="submit">Подтвердить учебный заказ</button>
+				<button id="back" class="btn secondary full" type="button">Назад в корзину</button>
+			</form>
+
+			<div id="success" class="success" hidden>
+				<div class="success-symbol" aria-hidden="true">✓</div>
+				<strong>Заказ оформлен!</strong>
+				<p id="successText"></p>
+				<p class="form-note">Это демонстрация. Реальный заказ не создан.</p>
+				<button id="continue" class="btn full" type="button">Вернуться к меню</button>
+			</div>
+		</div>
+	</dialog>
+</body>
+</html>
